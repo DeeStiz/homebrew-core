@@ -4,6 +4,7 @@ class PythonAT315 < Formula
   url "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
   sha256 "c2ff884704a084b8c9ef7b63f4ab2f1c533901fad36be52cfac6835be8e6baf6"
   license "Python-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -68,6 +69,20 @@ class PythonAT315 < Formula
   resource "pip" do
     url "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz"
     sha256 "6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"
+  end
+
+  patch do
+    url "https://github.com/python/cpython/commit/5ae6ca4a8d4e44c6b82c95d559e80c3b52f939b6.patch?full_index=1"
+    sha256 "b02f2ac553c7ca4fc15c325f9131a57de020df13a42088788cf255c1dd26313a"
+    type :backport
+    resolves "https://github.com/python/cpython/issues/161503"
+  end
+
+  patch do
+    url "https://github.com/python/cpython/commit/095a8c223edea836e093e11c96bbc324a8e73ad8.patch?full_index=1"
+    sha256 "e47070e32f0769d7814c51afbca2b4d82ce89721a4b01de20eb5ee6a51c480d5"
+    type :backport
+    resolves "https://github.com/python/cpython/issues/163335"
   end
 
   # Modify default sysconfig to match the brew install layout.

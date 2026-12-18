@@ -4,6 +4,7 @@ class PythonAT314 < Formula
   url "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
   sha256 "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
   license "Python-2.0"
+  revision 1
   compatibility_version 1
 
   livecheck do
@@ -100,6 +101,20 @@ class PythonAT314 < Formula
     sha256 "e9da44793e0c2bd4bc719846b2557883e5d2367ddcb341f067fdb4dd54c4aec8"
     type :backport # using PR commit to avoid conflict
     resolves "https://github.com/python/cpython/pull/149356"
+  end
+
+  patch do
+    url "https://github.com/python/cpython/commit/e71fc0b3e4b3c65630396a0dab7ca347ccb6ef62.patch?full_index=1"
+    sha256 "3ed1712005d421f49afe59066bb9fabf1c91e58b18ea0e14381804121cad227c"
+    type :backport
+    resolves "https://github.com/python/cpython/issues/161503"
+  end
+
+  patch do
+    url "https://github.com/python/cpython/commit/03cc8bb1ea4d62d069124cebba437e2c7145021c.patch?full_index=1"
+    sha256 "92d3c39257c3afa4befffa075cda7ff3b871a970e496a53238811bae93599dfe"
+    type :backport
+    resolves "https://github.com/python/cpython/issues/163335"
   end
 
   # Modify default sysconfig to match the brew install layout.
